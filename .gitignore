@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.p8
+data/raw/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+airflow/logs/
