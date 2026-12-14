@@ -1,0 +1,8 @@
+sources:
+  - name: raw
+    description: Données brutes chargées par ingestion/load.py
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    schema: RAW
+    tables:
+      - name: offres_raw
+        description: Une ligne par offre et par chargement, l'offre complète en JSON (colonne DONNEES).

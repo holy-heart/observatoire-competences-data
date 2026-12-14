@@ -1,0 +1,32 @@
+models:
+  - name: stg_offres
+    description: Une ligne par offre (version la plus récente), colonnes typées tirées du JSON brut.
+    columns:
+      - name: offre_id
+        description: Identifiant Adzuna de l'offre.
+        data_tests: [unique, not_null]
+      - name: intitule
+        description: Intitulé de l'offre.
+        data_tests: [not_null]
+      - name: description_extrait
+        description: Extrait de la description (Adzuna ne fournit pas le texte complet).
+      - name: date_creation
+        description: Date de publication de l'offre.
+      - name: entreprise
+        description: Nom de l'entreprise qui recrute.
+      - name: region
+        description: Région (ex. Île-de-France).
+      - name: departement
+        description: Département ou grande ville.
+      - name: salaire_min
+        description: Salaire annuel brut minimum (euros).
+      - name: salaire_max
+        description: Salaire annuel brut maximum (euros).
+      - name: salaire_estime_adzuna
+        description: Vrai si le salaire a été estimé par Adzuna et non affiché dans l'offre.
+      - name: metier
+        description: Métier déduit de l'intitulé.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["data engineer", "data analyst", "data scientist", "analytics engineer", "autre"]
