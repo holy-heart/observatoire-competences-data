@@ -1,0 +1,38 @@
+models:
+  - name: eval_ia_reponses
+    description: Réponses de chaque modèle d'IA comparé, sur les 30 offres annotées (une ligne par offre et par modèle).
+    columns:
+      - name: offre_id
+        description: Offre annotée.
+        data_tests: [not_null]
+      - name: modele
+        description: Modèle d'IA utilisé.
+        data_tests: [not_null]
+      - name: reponse
+        description: Réponse JSON brute de l'IA.
+
+  - name: eval_ia
+    description: >
+      Qualité de chaque méthode face aux annotations humaines. Compétences : précision, rappel, F1
+      (après normalisation par le dictionnaire). Niveau et télétravail : taux de bonnes réponses
+      (vides pour la méthode mots-clés).
+    columns:
+      - name: methode
+        description: Modèle d'IA, ou méthode mots-clés de l'étape 3.
+        data_tests: [unique, not_null]
+      - name: nb_attendues
+        description: Nombre de couples (offre, compétence) annotés à la main.
+      - name: nb_trouvees
+        description: Nombre de couples trouvés par la méthode.
+      - name: nb_justes
+        description: Nombre de couples trouvés qui figurent aussi dans les annotations.
+      - name: precision_competences
+        description: nb_justes / nb_trouvees.
+      - name: rappel_competences
+        description: nb_justes / nb_attendues.
+      - name: f1_competences
+        description: Moyenne harmonique de la précision et du rappel.
+      - name: taux_niveau
+        description: Part des offres où le niveau de l'IA égale celui de l'annotation.
+      - name: taux_teletravail
+        description: Part des offres où le télétravail de l'IA égale celui de l'annotation.

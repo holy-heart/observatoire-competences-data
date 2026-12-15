@@ -1,0 +1,11 @@
+snapshots:
+  - name: snap_offres
+    description: >
+      Historique des offres (SCD type 2) : une ligne par version de chaque offre.
+      Une nouvelle version est créée quand l'intitulé, le salaire ou la description change.
+    relation: ref('stg_offres')
+    config:
+      schema: snapshots
+      unique_key: offre_id
+      strategy: check
+      check_cols: [intitule, salaire_min, salaire_max, description_extrait]

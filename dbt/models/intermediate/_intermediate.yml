@@ -1,0 +1,34 @@
+models:
+  - name: int_offres_ia
+    description: >
+      Extraction par IA (Snowflake Cortex AI_COMPLETE, température 0, schéma JSON imposé)
+      à partir de l'intitulé et de l'extrait de description. Modèle incrémental :
+      une offre n'est envoyée à l'IA qu'une seule fois.
+    columns:
+      - name: offre_id
+        description: Identifiant de l'offre.
+        data_tests: [unique, not_null]
+      - name: modele_ia
+        description: Modèle d'IA utilisé (variable dbt modele_ia).
+      - name: reponse
+        description: Réponse JSON brute de l'IA.
+      - name: competences
+        description: Liste des compétences trouvées par l'IA (avant normalisation).
+      - name: niveau
+        description: Niveau d'expérience selon l'IA.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["junior", "confirme", "senior", "non_precise"]
+      - name: salaire_min
+        description: Salaire annuel brut minimum lu dans le texte (vide s'il n'y figure pas).
+      - name: salaire_max
+        description: Salaire annuel brut maximum lu dans le texte (vide s'il n'y figure pas).
+      - name: teletravail
+        description: Télétravail selon l'IA.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["aucun", "partiel", "total", "non_precise"]
+      - name: date_traitement
+        description: Date de passage de l'offre dans l'IA.

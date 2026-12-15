@@ -1,0 +1,135 @@
+models:
+  - name: fct_offres
+    description: Une ligne par offre, prête pour l'analyse (métier, lieu, salaire, niveau, télétravail).
+    columns:
+      - name: offre_id
+        data_type: varchar
+        description: Identifiant Adzuna de l'offre.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: intitule
+        data_type: varchar
+        description: Intitulé de l'offre.
+      - name: entreprise
+        data_type: varchar
+        description: Entreprise qui recrute.
+      - name: metier
+        data_type: varchar
+        description: Métier déduit de l'intitulé.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["data engineer", "data analyst", "data scientist", "analytics engineer", "autre"]
+      - name: region
+        data_type: varchar
+        description: Région, ou "Non précisée".
+      - name: departement
+        data_type: varchar
+        description: Département ou grande ville.
+      - name: date_creation
+        data_type: timestamp_ntz
+        description: Date de publication.
+      - name: salaire_min
+        data_type: number
+        description: Salaire annuel brut minimum (euros).
+      - name: salaire_max
+        data_type: number
+        description: Salaire annuel brut maximum (euros).
+      - name: salaire_estime_adzuna
+        data_type: boolean
+        description: Vrai si le salaire a été estimé par Adzuna (exclu des statistiques).
+      - name: niveau
+        data_type: varchar
+        description: Niveau d'expérience demandé (IA, ou mots-clés si l'IA ne sait pas).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["junior", "confirme", "senior", "non_precise"]
+      - name: teletravail
+        data_type: varchar
+        description: Télétravail proposé (IA, ou mots-clés si l'IA ne sait pas).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["aucun", "partiel", "total", "non_precise"]
+      - name: type_contrat
+        data_type: varchar
+        description: Type de contrat (permanent, contract...).
+      - name: lien
+        data_type: varchar
+        description: Lien vers l'offre sur Adzuna.
+
+  - name: dim_competences
+    description: Référentiel des compétences normalisées et de leur famille.
+    columns:
+      - name: competence
+        data_type: varchar
+        description: Nom normalisé de la compétence.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: famille
+        data_type: varchar
+        description: Famille de la compétence.
+        data_tests: [not_null]
+
+  - name: fct_offres_competences
+    description: Une ligne par couple (offre, compétence demandée).
+    columns:
+      - name: offre_id
+        data_type: varchar
+        description: Offre concernée.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_offres')
+                field: offre_id
+      - name: competence
+        data_type: varchar
+        description: Compétence demandée (normalisée).
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_competences')
+                field: competence
+      - name: source
+        data_type: varchar
+        description: Qui a trouvé la compétence (dictionnaire, ia ou les_deux).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["dictionnaire", "ia", "les_deux"]
+
+  - name: agg_marche
+    description: >
+      Indicateurs par métier, région et niveau. Salaire médian calculé uniquement
+      sur les salaires affichés dans les offres (pas ceux estimés par Adzuna).
+    columns:
+      - name: metier
+        data_type: varchar
+        description: Métier.
+        data_tests: [not_null]
+      - name: region
+        data_type: varchar
+        description: Région.
+      - name: niveau
+        data_type: varchar
+        description: Niveau d'expérience.
+      - name: nb_offres
+        data_type: integer
+        description: Nombre d'offres.
+      - name: nb_salaires_affiches
+        data_type: integer
+        description: Nombre d'offres avec un salaire affiché (base du salaire médian).
+      - name: salaire_median
+        data_type: float
+        description: Salaire annuel brut médian (milieu de fourchette), salaires affichés uniquement.
+      - name: part_teletravail
+        data_type: float
+        description: Part des offres qui proposent du télétravail (partiel ou total), entre 0 et 1.
+      - name: part_junior_metier_region
+        data_type: float
+        description: Part des offres juniors dans ce métier et cette région, entre 0 et 1.

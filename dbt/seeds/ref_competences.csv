@@ -1,0 +1,120 @@
+alias,competence,famille
+python,Python,Langages
+pandas,Python,Langages
+numpy,Python,Langages
+sql,SQL,Langages
+plsql,SQL,Langages
+t-sql,SQL,Langages
+tsql,SQL,Langages
+scala,Scala,Langages
+java,Java,Langages
+langage r,R,Langages
+rstudio,R,Langages
+sas,SAS,Langages
+vba,VBA,Langages
+bash,Shell,Langages
+shell,Shell,Langages
+spark,Spark,Big Data
+pyspark,Spark,Big Data
+spark sql,Spark,Big Data
+hadoop,Hadoop,Big Data
+hive,Hadoop,Big Data
+kafka,Kafka,Big Data
+flink,Flink,Big Data
+databricks,Databricks,Big Data
+snowflake,Snowflake,Entrepôts de données
+bigquery,BigQuery,Entrepôts de données
+big query,BigQuery,Entrepôts de données
+redshift,Redshift,Entrepôts de données
+synapse,Azure Synapse,Entrepôts de données
+teradata,Teradata,Entrepôts de données
+postgresql,PostgreSQL,Bases de données
+postgres,PostgreSQL,Bases de données
+mysql,MySQL,Bases de données
+oracle,Oracle,Bases de données
+sql server,SQL Server,Bases de données
+mongodb,MongoDB,Bases de données
+elasticsearch,Elasticsearch,Bases de données
+dbt,dbt,Transformation et orchestration
+airflow,Airflow,Transformation et orchestration
+dagster,Dagster,Transformation et orchestration
+prefect,Prefect,Transformation et orchestration
+talend,Talend,Transformation et orchestration
+informatica,Informatica,Transformation et orchestration
+ssis,SSIS,Transformation et orchestration
+data factory,Azure Data Factory,Transformation et orchestration
+adf,Azure Data Factory,Transformation et orchestration
+fivetran,Fivetran,Transformation et orchestration
+airbyte,Airbyte,Transformation et orchestration
+etl,ETL,Transformation et orchestration
+elt,ETL,Transformation et orchestration
+aws,AWS,Cloud
+amazon web services,AWS,Cloud
+s3,AWS,Cloud
+glue,AWS,Cloud
+azure,Azure,Cloud
+gcp,GCP,Cloud
+google cloud,GCP,Cloud
+docker,Docker,DevOps
+kubernetes,Kubernetes,DevOps
+k8s,Kubernetes,DevOps
+terraform,Terraform,DevOps
+git,Git,DevOps
+github,Git,DevOps
+gitlab,Git,DevOps
+ci/cd,CI/CD,DevOps
+cicd,CI/CD,DevOps
+jenkins,CI/CD,DevOps
+linux,Linux,DevOps
+power bi,Power BI,Visualisation
+powerbi,Power BI,Visualisation
+tableau,Tableau,Visualisation
+looker,Looker,Visualisation
+qlik,Qlik,Visualisation
+qlikview,Qlik,Visualisation
+qlik sense,Qlik,Visualisation
+metabase,Metabase,Visualisation
+excel,Excel,Visualisation
+dax,Power BI,Visualisation
+machine learning,Machine Learning,IA et Data Science
+apprentissage automatique,Machine Learning,IA et Data Science
+scikit-learn,Machine Learning,IA et Data Science
+sklearn,Machine Learning,IA et Data Science
+deep learning,Deep Learning,IA et Data Science
+tensorflow,Deep Learning,IA et Data Science
+pytorch,Deep Learning,IA et Data Science
+keras,Deep Learning,IA et Data Science
+nlp,NLP,IA et Data Science
+llm,IA générative,IA et Data Science
+ia générative,IA générative,IA et Data Science
+genai,IA générative,IA et Data Science
+generative ai,IA générative,IA et Data Science
+mlops,MLOps,IA et Data Science
+mlflow,MLOps,IA et Data Science
+statistiques,Statistiques,IA et Data Science
+statistics,Statistiques,IA et Data Science
+data modeling,Modélisation de données,Méthodes
+modélisation,Modélisation de données,Méthodes
+data quality,Qualité des données,Méthodes
+qualité des données,Qualité des données,Méthodes
+data governance,Gouvernance des données,Méthodes
+gouvernance,Gouvernance des données,Méthodes
+rgpd,Gouvernance des données,Méthodes
+agile,Agile,Méthodes
+scrum,Agile,Méthodes
+api,API,Méthodes
+api rest,API,Méthodes
+dataiku,Dataiku,IA et Data Science
+microsoft fabric,Microsoft Fabric,Entrepôts de données
+power apps,Power Apps,Progiciels
+grafana,Grafana,Visualisation
+influxdb,InfluxDB,Bases de données
+ssrs,SSRS,Visualisation
+cloudera,Hadoop,Big Data
+sap,SAP,Progiciels
+navision,Microsoft Dynamics,Progiciels
+dynamics 365,Microsoft Dynamics,Progiciels
+looker studio,Looker Studio,Visualisation
+azure databricks,Databricks,Big Data
+data lake,Data Lake,Architecture
+lakehouse,Data Lake,Architecture

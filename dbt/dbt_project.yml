@@ -18,9 +18,22 @@ models:
     staging:
       +schema: staging
       +materialized: view
+    intermediate:
+      +schema: intermediate
+    evaluation:
+      +schema: evaluation
+      +materialized: table
     marts:
       +schema: marts
       +materialized: table
+      +contract:
+        enforced: true
+
+vars:
+  # Modèle d'IA utilisé pour traiter toutes les offres (choix justifié dans docs/decisions.md)
+  modele_ia: claude-haiku-4-5
+  # Modèles comparés dans eval_ia : un petit et un plus puissant
+  modeles_eval: ["claude-haiku-4-5", "claude-sonnet-4-6"]
 
 seeds:
   observatoire:

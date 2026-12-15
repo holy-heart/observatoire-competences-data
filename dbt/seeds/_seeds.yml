@@ -1,0 +1,56 @@
+seeds:
+  - name: ref_competences
+    description: >
+      Dictionnaire des compétences : chaque alias (tel qu'il peut apparaître dans une offre)
+      est ramené à une compétence normalisée et à une famille.
+    config:
+      column_types:
+        alias: varchar
+        competence: varchar
+        famille: varchar
+    columns:
+      - name: alias
+        description: Mot ou expression tel qu'écrit dans les offres, en minuscules.
+        data_tests: [unique, not_null]
+      - name: competence
+        description: Nom normalisé de la compétence (ex. pyspark → Spark).
+        data_tests: [not_null]
+      - name: famille
+        description: Famille de la compétence (ex. Big Data, Cloud).
+        data_tests: [not_null]
+
+  - name: annotations_ia
+    description: >
+      Vérité terrain : 30 offres tirées au hasard et annotées à la main, à partir du même
+      intitulé et du même extrait que l'IA. Sert à évaluer l'IA (modèle eval_ia).
+    config:
+      tags: ["ia"]
+      column_types:
+        offre_id: varchar
+        competences: varchar
+        niveau: varchar
+        teletravail: varchar
+        salaire_min: number
+        salaire_max: number
+    columns:
+      - name: offre_id
+        description: Offre annotée.
+        data_tests: [unique, not_null]
+      - name: competences
+        description: Compétences écrites dans le texte, séparées par des barres verticales (|).
+      - name: niveau
+        description: Niveau d'expérience selon l'annotateur.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["junior", "confirme", "senior", "non_precise"]
+      - name: teletravail
+        description: Télétravail selon l'annotateur.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["aucun", "partiel", "total", "non_precise"]
+      - name: salaire_min
+        description: Salaire annuel brut minimum écrit dans le texte (vide sinon).
+      - name: salaire_max
+        description: Salaire annuel brut maximum écrit dans le texte (vide sinon).
