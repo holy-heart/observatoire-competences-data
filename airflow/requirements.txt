@@ -1,0 +1,5 @@
+# Dépendances des scripts ingestion/ exécutés par Airflow (dbt est installé à part, voir Dockerfile)
+requests
+python-dotenv
+snowflake-connector-python
+pytest
