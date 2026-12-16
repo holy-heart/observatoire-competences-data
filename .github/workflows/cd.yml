@@ -1,0 +1,38 @@
+# CD : une fois une modification fusionnée dans main, on met à jour la production.
+name: CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permet aussi de lancer le déploiement à la main depuis GitHub
+
+# Jamais deux déploiements en même temps
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  deployer-dbt:
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_ROLE: ROLE_PIPELINE
+      SNOWFLAKE_WAREHOUSE: WH_OBSERVATOIRE
+      SNOWFLAKE_DATABASE: OBSERVATOIRE
+    defaults:
+      run:
+        working-directory: dbt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Écrire la clé privée Snowflake (depuis les secrets GitHub)
+        env:
+          CLE_PRIVEE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+        run: |
+          printf '%s\n' "$CLE_PRIVEE" > "$RUNNER_TEMP/rsa_key.p8"
+          chmod 600 "$RUNNER_TEMP/rsa_key.p8"
+          echo "SNOWFLAKE_PRIVATE_KEY_PATH=$RUNNER_TEMP/rsa_key.p8" >> "$GITHUB_ENV"
+      - name: Mettre à jour les tables de production (sans appeler l'IA)
+        run: uv run dbt build --target prod --profiles-dir . --exclude tag:ia
