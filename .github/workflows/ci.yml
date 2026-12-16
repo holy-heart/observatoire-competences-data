@@ -1,0 +1,73 @@
+# CI : vérifie chaque pull request AVANT qu'elle soit fusionnée dans main.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+# Une seule CI à la fois par pull request : une nouvelle poussée annule la précédente
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # 1. Style du code et tests Python (aucun accès à Snowflake ni à Adzuna)
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Style (ruff)
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Tests de l'ingestion (pytest)
+        run: uv run pytest
+
+  # 2. Le DAG Airflow s'importe-t-il ? (Airflow installé à la version exacte du projet)
+  dag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Airflow 3.4.1
+        run: >
+          pip install "apache-airflow==3.4.1" pytest
+          --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.12.txt"
+      - name: Tests du DAG
+        run: python -m pytest airflow/tests -q
+
+  # 3. dbt build dans un schéma jetable CI_PR_<numéro>, SANS appeler l'IA
+  dbt:
+    runs-on: ubuntu-latest
+    needs: qualite
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_ROLE: ROLE_PIPELINE
+      SNOWFLAKE_WAREHOUSE: WH_OBSERVATOIRE
+      SNOWFLAKE_DATABASE: OBSERVATOIRE
+      DBT_CI_SCHEMA: CI_PR_${{ github.event.pull_request.number }}
+    defaults:
+      run:
+        working-directory: dbt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Écrire la clé privée Snowflake (depuis les secrets GitHub)
+        env:
+          CLE_PRIVEE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+        run: |
+          printf '%s\n' "$CLE_PRIVEE" > "$RUNNER_TEMP/rsa_key.p8"
+          chmod 600 "$RUNNER_TEMP/rsa_key.p8"
+          echo "SNOWFLAKE_PRIVATE_KEY_PATH=$RUNNER_TEMP/rsa_key.p8" >> "$GITHUB_ENV"
+      - name: dbt build (sans les modèles IA, qui sont lus en production grâce à --defer)
+        run: >
+          uv run dbt build --target ci --profiles-dir .
+          --exclude tag:ia
+          --defer --state prod-manifest
+      - name: Supprimer le schéma jetable
+        if: always()
+        run: uv run dbt run-operation supprimer_schema_ci --target ci --profiles-dir .
