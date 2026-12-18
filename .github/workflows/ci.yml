@@ -44,8 +44,8 @@ jobs:
     needs: qualite
     env:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-      SNOWFLAKE_ROLE: ROLE_PIPELINE
+      SNOWFLAKE_USER: SVC_CI
+      SNOWFLAKE_ROLE: ROLE_CI
       SNOWFLAKE_WAREHOUSE: WH_OBSERVATOIRE
       SNOWFLAKE_DATABASE: OBSERVATOIRE
       DBT_CI_SCHEMA: CI_PR_${{ github.event.pull_request.number }}
@@ -58,7 +58,7 @@ jobs:
       - run: uv sync
       - name: Écrire la clé privée Snowflake (depuis les secrets GitHub)
         env:
-          CLE_PRIVEE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          CLE_PRIVEE: ${{ secrets.SNOWFLAKE_CI_PRIVATE_KEY }}
         run: |
           printf '%s\n' "$CLE_PRIVEE" > "$RUNNER_TEMP/rsa_key.p8"
           chmod 600 "$RUNNER_TEMP/rsa_key.p8"
