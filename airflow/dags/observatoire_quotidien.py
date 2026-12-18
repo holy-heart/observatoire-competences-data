@@ -14,7 +14,7 @@ DBT = "/opt/airflow/dbt_venv/bin/dbt"  # dbt, installé dans son propre environn
 with DAG(
     dag_id="observatoire_quotidien",
     description="Adzuna -> Snowflake -> dbt build",
-    schedule="0 14 * * *",  # tous les jours à 5 h 00
+    schedule="0 14 * * *",  # tous les jours à 14 h 00
     start_date=pendulum.datetime(2026, 12, 1, tz="Europe/Paris"),
     catchup=False,  # ne pas rattraper les jours passés depuis start_date
     default_args={
