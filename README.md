@@ -22,14 +22,14 @@ répondre à trois questions, à partir d'offres réelles plutôt que d'intuitio
 
 ## 4 résultats
 
-Sur **937 offres** publiées en France entre le 14/11/2026 et le 16/12/2026 :
+Sur **1 090 offres** publiées en France entre le 14/11/2026 et le 16/12/2026 :
 
-1. **Data engineer est le métier le plus recherché** (296 offres), mais seulement **14 %** des offres
+1. **Data engineer est le métier le plus recherché** (340 offres), mais seulement **14 %** des offres
    sont ouvertes aux juniors.
-2. **SQL, Python et dbt** sont les trois compétences les plus citées dans les offres de data engineer.
-3. Le **salaire annuel brut médian** d'un data engineer est de **46 000 €**, calculé sur les 98 offres
-   (sur 296) qui affichent un salaire.
-4. **Analytics engineer reste un métier rare en France** : environ 50 offres sur la période, contre près
+2. **SQL, dbt, Python** sont les trois compétences les plus citées dans les offres de data engineer.
+3. Le **salaire annuel brut médian** d'un data engineer est de **46 000 €**, calculé sur les 111 offres
+   (sur 340) qui affichent un salaire.
+4. **Analytics engineer reste un métier rare en France** : environ 60 offres sur la période, contre près
    de 300 pour data engineer.
 
 ## Architecture
