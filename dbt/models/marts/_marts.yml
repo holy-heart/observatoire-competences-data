@@ -30,10 +30,10 @@ models:
         data_type: timestamp_ntz
         description: Date de publication.
       - name: salaire_min
-        data_type: number
+        data_type: number(10, 0)
         description: Salaire annuel brut minimum (euros).
       - name: salaire_max
-        data_type: number
+        data_type: number(10, 0)
         description: Salaire annuel brut maximum (euros).
       - name: salaire_estime_adzuna
         data_type: boolean
