@@ -36,3 +36,45 @@ jobs:
           echo "SNOWFLAKE_PRIVATE_KEY_PATH=$RUNNER_TEMP/rsa_key.p8" >> "$GITHUB_ENV"
       - name: Mettre à jour les tables de production (sans appeler l'IA)
         run: uv run dbt build --target prod --profiles-dir . --exclude tag:ia
+
+  # Publie la documentation dbt (tables, colonnes, graphe de lignage) sur GitHub Pages
+  publier-docs:
+    runs-on: ubuntu-latest
+    needs: deployer-dbt
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_ROLE: ROLE_PIPELINE
+      SNOWFLAKE_WAREHOUSE: WH_OBSERVATOIRE
+      SNOWFLAKE_DATABASE: OBSERVATOIRE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Écrire la clé privée Snowflake (depuis les secrets GitHub)
+        env:
+          CLE_PRIVEE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+        run: |
+          printf '%s\n' "$CLE_PRIVEE" > "$RUNNER_TEMP/rsa_key.p8"
+          chmod 600 "$RUNNER_TEMP/rsa_key.p8"
+          echo "SNOWFLAKE_PRIVATE_KEY_PATH=$RUNNER_TEMP/rsa_key.p8" >> "$GITHUB_ENV"
+      - name: Générer la documentation (une seule page HTML, données comprises)
+        working-directory: dbt
+        run: |
+          uv run dbt docs generate --target prod --profiles-dir . --static
+          mkdir -p ../site
+          cp target/static_index.html ../site/index.html
+      - name: Préparer le site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publier sur GitHub Pages
+        id: deploiement
+        uses: actions/deploy-pages@v4

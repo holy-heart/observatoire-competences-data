@@ -60,6 +60,8 @@ tableau de bord :
 | **MARTS** | les tables finales : `fct_offres`, `dim_competences`, `fct_offres_competences` (table de liaison), `agg_marche`. Elles combinent STAGING et les réponses de l'IA (INTERMEDIATE) |
 | **EVALUATION** | les réponses de deux modèles d'IA et leurs scores face aux annotations |
 
+📖 **[Documentation des données](https://holy-heart.github.io/observatoire-competences-data/)** : chaque table, chaque colonne, et le graphe de lignage interactif (générée par dbt à chaque déploiement).
+
 **Orchestration.** Airflow 3, lancé dans Docker, exécute le pipeline chaque jour, en trois tâches qui
 s'enchaînent seulement si la précédente a réussi : **extraire** les offres d'Adzuna → les **charger**
 dans Snowflake → **dbt build** (transformations, IA sur les nouvelles offres, tests). Chaque tâche a deux
