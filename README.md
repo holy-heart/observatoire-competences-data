@@ -116,6 +116,11 @@ compétences du dictionnaire, qui sont aussi les seules que cette méthode peut 
 
 ![La CI bloque une PR dont un test échoue](docs/images/ci_rouge.png)
 
+**Sécurité : un rôle Snowflake par usage, avec le minimum de droits** (voir `snowflake/setup.sql`) :
+- `ROLE_PIPELINE` (Airflow et CD) : le seul rôle qui écrit en production ;
+- `ROLE_CI` (la CI, avec son propre utilisateur et sa propre clé) : lit la production, mais n'écrit que dans son schéma jetable `CI_PR_n`. Une pull request ne peut donc pas modifier la production ;
+- `ROLE_LECTURE` (analystes) : lit seulement les tables finales (MARTS).
+
 ## Lancer le projet
 
 **Prérequis :** Python 3.12 et [uv](https://docs.astral.sh/uv/), un compte Snowflake, une clé API Adzuna,
