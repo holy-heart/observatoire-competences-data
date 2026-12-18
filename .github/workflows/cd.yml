@@ -24,8 +24,8 @@ jobs:
       run:
         working-directory: dbt
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - name: Écrire la clé privée Snowflake (depuis les secrets GitHub)
         env:
@@ -55,8 +55,8 @@ jobs:
       SNOWFLAKE_WAREHOUSE: WH_OBSERVATOIRE
       SNOWFLAKE_DATABASE: OBSERVATOIRE
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - name: Écrire la clé privée Snowflake (depuis les secrets GitHub)
         env:
@@ -72,9 +72,9 @@ jobs:
           mkdir -p ../site
           cp target/static_index.html ../site/index.html
       - name: Préparer le site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - name: Publier sur GitHub Pages
         id: deploiement
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
